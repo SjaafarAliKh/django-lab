@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>{{ plant.name }}</h1>
+  <p><strong>Species:</strong> {{ plant.species }}</p>
+  <p><strong>Sunlight:</strong> {{ plant.get_sunlight_display }}</p>
+  <p><strong>Description:</strong> {{ plant.description }}</p>
+
+  <p><strong>Care Tags:</strong>
+    {% for tag in plant.care_tags.all %}
+      {{ tag.name }}{% if not forloop.last %}, {% endif %}
+    {% empty %}
+      None
+    {% endfor %}
+  </p>
+
+  <p>
+    <a href="{% url 'plant-update' plant.id %}">Edit</a> |
+    <a href="{% url 'plant-delete' plant.id %}">Delete</a>
+  </p>
+
+<hr>
+<h2>Watering History</h2>
+<p><a href="{% url 'watering-create' plant.id %}">+ Log Watering</a></p>
+<ul>
+  {% for watering in plant.waterings.all %}
+    <li>
+      <strong>{{ watering.date }}</strong> — {{ watering.amount_ml }} ml
+      {% if watering.notes %}({{ watering.notes }}){% endif %}
+      | <a href="{% url 'watering-update' watering.id %}">Edit</a>
+      | <a href="{% url 'watering-delete' watering.id %}">Delete</a>
+    </li>
+  {% empty %}
+    <li>No waterings logged yet.</li>
+  {% endfor %}
+</ul>
+
+{% endblock content %}
+

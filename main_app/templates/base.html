@@ -3,21 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book Collector</title>
+    <title>Plant Tracker</title>
 </head>
 <body>
     <nav>
-        <a href="/">Homepage</a>
-        <a href="/books/">My Books</a>
-        <a href="/books/create/">New Book</a>
+        <a href="{% url 'home' %}">Homepage</a>
+
         {% if user.is_authenticated %}
-            <form action="/accounts/logout/" method="post" style="display:inline">
+            <a href="{% url 'plant-index' %}">My Plants</a>
+            <a href="{% url 'plant-create' %}">New Plant</a>
+            <span>Hi, {{ user.username }}</span>
+            <form action="{% url 'logout' %}" method="post" style="display:inline">
                 {% csrf_token %}
                 <button type="submit">Logout</button>
             </form>
         {% else %}
-            <a href="/accounts/login/">Login</a>
-            <a href="/accounts/signup/">Sign Up</a>
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'signup' %}">Sign Up</a>
         {% endif %}
     </nav>
 

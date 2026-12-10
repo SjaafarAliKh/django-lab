@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Delete Watering from {{ object.date }}?</h1>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, delete</button>
+  </form>
+  <p><a href="{% url 'plant-detail' object.plant.id %}">Cancel</a></p>
+{% endblock content %}

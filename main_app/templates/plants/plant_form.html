@@ -1,14 +1,13 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <h1>Form</h1>
+  <h1>Plant Form</h1>
   <form method="post">
     {% csrf_token %}
-
-     {{ form.non_field_errors }} 
-     
+    {{ form.non_field_errors }}
     {{ form.as_p }}
     <button type="submit">Save</button>
   </form>
-  <p><a href="{% url 'book-index' %}">Cancel</a></p>
+  <p><a href="{% url 'plant-index' %}">Cancel</a></p>
 {% endblock content %}
+
