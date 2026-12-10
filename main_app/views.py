@@ -1,26 +1,29 @@
 from django.shortcuts import render, redirect
-from django.views.generic import CreateView, UpdateView, DeleteView
-from django.contrib.auth.decorators import login_required
+from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.forms import UserCreationForm
-from django.urls import reverse_lazy
-from .models import Plant
+from django.urls import reverse_lazy, reverse
+from .models import Plant, Watering
 
 
 def home(request):
     return render(request, "home.html")
 
 
-@login_required
-def plant_index(request):
-    plants = Plant.objects.filter(user=request.user)
-    return render(request, "plants/index.html", {"plants": plants})
+class PlantListView(LoginRequiredMixin, ListView):
+    model = Plant
+    template_name = "plants/index.html"
+    context_object_name = "plants"
+
+    def get_queryset(self):
+        return Plant.objects.filter(user=self.request.user)
 
 
-@login_required
-def plant_detail(request, plant_id):
-    plant = Plant.objects.get(id=plant_id)
-    return render(request, "plants/detail.html", {"plant": plant})
+class PlantDetailView(LoginRequiredMixin, DetailView):
+    model = Plant
+    template_name = "plants/detail.html"
+    context_object_name = "plant"
+    pk_url_kwarg = "plant_id"
 
 
 class PlantCreate(LoginRequiredMixin, CreateView):
@@ -47,20 +50,6 @@ class PlantDelete(LoginRequiredMixin, DeleteView):
     template_name = "plants/plant_confirm_delete.html"
 
 
-def signup(request):
-    if request.method == "POST":
-        form = UserCreationForm(request.POST)
-        if form.is_valid():
-            form.save()
-            return redirect("login")
-    else:
-        form = UserCreationForm()
-    return render(request, "registration/signup.html", {"form": form})
-
-
-from django.urls import reverse_lazy, reverse
-from .models import Plant, Watering
-
 class WateringCreate(LoginRequiredMixin, CreateView):
     model = Watering
     fields = ["date", "amount_ml", "notes"]
@@ -73,6 +62,7 @@ class WateringCreate(LoginRequiredMixin, CreateView):
     def get_success_url(self):
         return reverse("plant-detail", kwargs={"plant_id": self.kwargs["plant_id"]})
 
+
 class WateringUpdate(LoginRequiredMixin, UpdateView):
     model = Watering
     fields = ["date", "amount_ml", "notes"]
@@ -81,9 +71,21 @@ class WateringUpdate(LoginRequiredMixin, UpdateView):
     def get_success_url(self):
         return reverse("plant-detail", kwargs={"plant_id": self.object.plant.id})
 
+
 class WateringDelete(LoginRequiredMixin, DeleteView):
     model = Watering
     template_name = "plants/watering_confirm_delete.html"
 
     def get_success_url(self):
         return reverse("plant-detail", kwargs={"plant_id": self.object.plant.id})
+
+
+def signup(request):
+    if request.method == "POST":
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect("login")
+    else:
+        form = UserCreationForm()
+    return render(request, "registration/signup.html", {"form": form})
