@@ -6,14 +6,6 @@
   <p><strong>Sunlight:</strong> {{ plant.get_sunlight_display }}</p>
   <p><strong>Description:</strong> {{ plant.description }}</p>
 
-  <p><strong>Care Tags:</strong>
-    {% for tag in plant.care_tags.all %}
-      {{ tag.name }}{% if not forloop.last %}, {% endif %}
-    {% empty %}
-      None
-    {% endfor %}
-  </p>
-
   <p>
     <a href="{% url 'plant-update' plant.id %}">Edit</a> |
     <a href="{% url 'plant-delete' plant.id %}">Delete</a>

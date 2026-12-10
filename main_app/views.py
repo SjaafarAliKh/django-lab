@@ -28,7 +28,7 @@ class PlantDetailView(LoginRequiredMixin, DetailView):
 
 class PlantCreate(LoginRequiredMixin, CreateView):
     model = Plant
-    fields = ["name", "species", "description", "sunlight", "care_tags"]
+    fields = ["name", "species", "description", "sunlight"]
     template_name = "plants/plant_form.html"
     success_url = reverse_lazy("plant-index")
 
@@ -39,9 +39,10 @@ class PlantCreate(LoginRequiredMixin, CreateView):
 
 class PlantUpdate(LoginRequiredMixin, UpdateView):
     model = Plant
-    fields = ["name", "species", "description", "sunlight", "care_tags"]
+    fields = ["name", "species", "description", "sunlight"]
     template_name = "plants/plant_form.html"
     success_url = reverse_lazy("plant-index")
+
 
 
 class PlantDelete(LoginRequiredMixin, DeleteView):
